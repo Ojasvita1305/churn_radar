@@ -2,7 +2,7 @@
 
 Churn Radar is a web app that reads a sheet of simulated customer, order and message data and turns it into a prioritised list of customers who need attention. Upload one `.xlsx` file (up to 100 rows), review the issue priority list, analyse the rows in batches of 20, and download the same summary as Excel, Word or PDF.
 
-**Live app:** https://churn-radar.vercel.app (Vercel Hobby)
+**Live app:** https://churn-radar-eta.vercel.app (Vercel Hobby)
 **Source:** https://github.com/Ojasvita1305/churn_radar
 
 > Simulated data only. Not affiliated with any brand. The app is a prototype and does not predict churn probability.
