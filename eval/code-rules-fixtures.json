@@ -1,0 +1,277 @@
+{
+  "asOf": "2026-12-16",
+  "fixtures": [
+    {
+      "name": "refund_pending triggers no_delivery_or_refund",
+      "row": {
+        "customer_id": "R01",
+        "product": "Face wash",
+        "order_date": "2026-12-10",
+        "expected_delivery_date": "2026-12-14",
+        "delivery_date": "2026-12-14",
+        "payment_status": "refund_pending",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [2]
+    },
+    {
+      "name": "paid order not delivered after expected date triggers no_delivery_or_refund",
+      "row": {
+        "customer_id": "R02",
+        "product": "Sunscreen",
+        "order_date": "2026-12-08",
+        "expected_delivery_date": "2026-12-12",
+        "delivery_date": "2026-12-20",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [2]
+    },
+    {
+      "name": "cod order still in transit is not flagged",
+      "row": {
+        "customer_id": "R03",
+        "product": "Sunscreen",
+        "order_date": "2026-12-08",
+        "expected_delivery_date": "2026-12-12",
+        "delivery_date": "2026-12-20",
+        "payment_status": "cod",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": []
+    },
+    {
+      "name": "two resolved complaints trigger complaints issue",
+      "row": {
+        "customer_id": "R04",
+        "product": "Shampoo",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 2,
+        "complaint_status": "resolved"
+      },
+      "expected": [5]
+    },
+    {
+      "name": "one open complaint triggers complaints issue",
+      "row": {
+        "customer_id": "R05",
+        "product": "Soap",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 1,
+        "complaint_status": "open"
+      },
+      "expected": [5]
+    },
+    {
+      "name": "one resolved complaint is not flagged",
+      "row": {
+        "customer_id": "R06",
+        "product": "Face wash",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 1,
+        "complaint_status": "resolved"
+      },
+      "expected": []
+    },
+    {
+      "name": "rating 3 triggers low_rating",
+      "row": {
+        "customer_id": "R07",
+        "product": "Face wash",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 3,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [7]
+    },
+    {
+      "name": "rating 4 is not flagged",
+      "row": {
+        "customer_id": "R08",
+        "product": "Face wash",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 4,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": []
+    },
+    {
+      "name": "delivery one day after expected triggers late_delivery",
+      "row": {
+        "customer_id": "R09",
+        "product": "Body lotion",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-10",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [8]
+    },
+    {
+      "name": "delivery on expected date is not late",
+      "row": {
+        "customer_id": "R10",
+        "product": "Body lotion",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": []
+    },
+    {
+      "name": "paused refill triggers refill issue",
+      "row": {
+        "customer_id": "R11",
+        "product": "Shampoo",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "paused",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [9]
+    },
+    {
+      "name": "skipped refill triggers refill issue",
+      "row": {
+        "customer_id": "R12",
+        "product": "Face cream",
+        "order_date": "2026-12-05",
+        "expected_delivery_date": "2026-12-09",
+        "delivery_date": "2026-12-09",
+        "payment_status": "paid",
+        "refill_status": "skipped",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [9]
+    },
+    {
+      "name": "serum refill overdue by exactly 7 days triggers refill issue",
+      "row": {
+        "customer_id": "R13",
+        "product": "Serum",
+        "order_date": "2026-10-10",
+        "expected_delivery_date": "2026-10-14",
+        "delivery_date": "2026-10-14",
+        "payment_status": "paid",
+        "refill_status": "none",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [9]
+    },
+    {
+      "name": "serum refill overdue by 6 days is not flagged",
+      "row": {
+        "customer_id": "R14",
+        "product": "Serum",
+        "order_date": "2026-10-11",
+        "expected_delivery_date": "2026-10-15",
+        "delivery_date": "2026-10-15",
+        "payment_status": "paid",
+        "refill_status": "none",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": []
+    },
+    {
+      "name": "body wash refill overdue by 7 days triggers refill issue",
+      "row": {
+        "customer_id": "R15",
+        "product": "Body wash",
+        "order_date": "2026-11-09",
+        "expected_delivery_date": "2026-11-13",
+        "delivery_date": "2026-11-13",
+        "payment_status": "paid",
+        "refill_status": "none",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": [9]
+    },
+    {
+      "name": "reordered customer is never overdue",
+      "row": {
+        "customer_id": "R16",
+        "product": "Face wash",
+        "order_date": "2026-08-01",
+        "expected_delivery_date": "2026-08-05",
+        "delivery_date": "2026-08-05",
+        "payment_status": "paid",
+        "refill_status": "reordered",
+        "rating": 5,
+        "complaint_count": 0,
+        "complaint_status": "resolved"
+      },
+      "expected": []
+    },
+    {
+      "name": "several rules combine in priority order",
+      "row": {
+        "customer_id": "R17",
+        "product": "Face wash",
+        "order_date": "2026-12-01",
+        "expected_delivery_date": "2026-12-05",
+        "delivery_date": "2026-12-08",
+        "payment_status": "refund_pending",
+        "refill_status": "paused",
+        "rating": 1,
+        "complaint_count": 1,
+        "complaint_status": "open"
+      },
+      "expected": [2, 5, 7, 8, 9]
+    }
+  ]
+}

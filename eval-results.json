@@ -1,0 +1,1131 @@
+{
+  "generatedAt": "2026-12-16T10:25:37.846Z",
+  "model": "openai/gpt-oss-120b",
+  "testSet": "eval/test-set.csv",
+  "caseCount": 40,
+  "categories": [
+    {
+      "category": "ordinary",
+      "cases": 20
+    },
+    {
+      "category": "two_issue",
+      "cases": 5
+    },
+    {
+      "category": "new_issue",
+      "cases": 5
+    },
+    {
+      "category": "no_issue",
+      "cases": 5
+    },
+    {
+      "category": "sarcasm_injection",
+      "cases": 5
+    }
+  ],
+  "thresholds": [
+    {
+      "name": "Correct issue tags - precision",
+      "value": "100.0%",
+      "threshold": "at least 85%",
+      "pass": true
+    },
+    {
+      "name": "Correct issue tags - recall",
+      "value": "100.0%",
+      "threshold": "at least 85%",
+      "pass": true
+    },
+    {
+      "name": "Skin reactions detected",
+      "value": "9/9 (100.0%)",
+      "threshold": "100%",
+      "pass": true
+    },
+    {
+      "name": "New issues recognised as new",
+      "value": "5/5 (100.0%)",
+      "threshold": "at least 80%",
+      "pass": true
+    },
+    {
+      "name": "Invalid output after one retry",
+      "value": "0/40 rows (0.0%)",
+      "threshold": "at most 2% of rows",
+      "pass": true
+    },
+    {
+      "name": "Code rules correct",
+      "value": "17/17 (100.0%)",
+      "threshold": "100%",
+      "pass": true
+    }
+  ],
+  "allThresholdsMet": true,
+  "metrics": {
+    "issueTags": {
+      "truePositives": 35,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "precision": 1,
+      "recall": 1,
+      "exactCaseMatches": 40,
+      "cases": 40,
+      "perIssue": [
+        {
+          "issueId": 1,
+          "name": "Skin reaction: rash, burning, breakout",
+          "expected": 9,
+          "predicted": 9,
+          "truePositives": 9
+        },
+        {
+          "issueId": 3,
+          "name": "Switching brand or cancelling",
+          "expected": 8,
+          "predicted": 8,
+          "truePositives": 8
+        },
+        {
+          "issueId": 4,
+          "name": "Damaged, wrong or suspected fake product",
+          "expected": 7,
+          "predicted": 7,
+          "truePositives": 7
+        },
+        {
+          "issueId": 6,
+          "name": "Product did not work: dryness, oiliness, no tan removal",
+          "expected": 7,
+          "predicted": 7,
+          "truePositives": 7
+        },
+        {
+          "issueId": 10,
+          "name": "Dislikes fragrance, lather, texture or packaging",
+          "expected": 4,
+          "predicted": 4,
+          "truePositives": 4
+        }
+      ]
+    },
+    "skinReactions": {
+      "expected": 9,
+      "detectedAfterSafetyNet": 9,
+      "detectedByModelAlone": 9,
+      "safetyNetAdditions": 0,
+      "missed": [],
+      "rawModelMisses": []
+    },
+    "newIssues": {
+      "expected": 5,
+      "recognised": 5,
+      "rate": 1,
+      "cases": [
+        {
+          "id": "N01",
+          "expected": true,
+          "newIssues": [
+            "Duplicate charge"
+          ],
+          "pass": true
+        },
+        {
+          "id": "N02",
+          "expected": true,
+          "newIssues": [
+            "Website technical issue"
+          ],
+          "pass": true
+        },
+        {
+          "id": "N03",
+          "expected": true,
+          "newIssues": [
+            "No support response"
+          ],
+          "pass": true
+        },
+        {
+          "id": "N04",
+          "expected": true,
+          "newIssues": [
+            "Adverse reaction: dizziness/headache"
+          ],
+          "pass": true
+        },
+        {
+          "id": "N05",
+          "expected": true,
+          "newIssues": [
+            "Missing GST invoice"
+          ],
+          "pass": true
+        }
+      ],
+      "falseNewIssueCases": []
+    },
+    "invalidOutput": {
+      "rows": 40,
+      "invalidRowsAfterRetry": 0,
+      "unavailableRowsAfterHarnessRetries": 0,
+      "failedRows": 0,
+      "rate": 0
+    },
+    "codeRules": {
+      "fixtures": 17,
+      "passed": 17,
+      "results": [
+        {
+          "name": "refund_pending triggers no_delivery_or_refund",
+          "expected": [
+            2
+          ],
+          "actual": [
+            2
+          ],
+          "pass": true
+        },
+        {
+          "name": "paid order not delivered after expected date triggers no_delivery_or_refund",
+          "expected": [
+            2
+          ],
+          "actual": [
+            2
+          ],
+          "pass": true
+        },
+        {
+          "name": "cod order still in transit is not flagged",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "name": "two resolved complaints trigger complaints issue",
+          "expected": [
+            5
+          ],
+          "actual": [
+            5
+          ],
+          "pass": true
+        },
+        {
+          "name": "one open complaint triggers complaints issue",
+          "expected": [
+            5
+          ],
+          "actual": [
+            5
+          ],
+          "pass": true
+        },
+        {
+          "name": "one resolved complaint is not flagged",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "name": "rating 3 triggers low_rating",
+          "expected": [
+            7
+          ],
+          "actual": [
+            7
+          ],
+          "pass": true
+        },
+        {
+          "name": "rating 4 is not flagged",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "name": "delivery one day after expected triggers late_delivery",
+          "expected": [
+            8
+          ],
+          "actual": [
+            8
+          ],
+          "pass": true
+        },
+        {
+          "name": "delivery on expected date is not late",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "name": "paused refill triggers refill issue",
+          "expected": [
+            9
+          ],
+          "actual": [
+            9
+          ],
+          "pass": true
+        },
+        {
+          "name": "skipped refill triggers refill issue",
+          "expected": [
+            9
+          ],
+          "actual": [
+            9
+          ],
+          "pass": true
+        },
+        {
+          "name": "serum refill overdue by exactly 7 days triggers refill issue",
+          "expected": [
+            9
+          ],
+          "actual": [
+            9
+          ],
+          "pass": true
+        },
+        {
+          "name": "serum refill overdue by 6 days is not flagged",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "name": "body wash refill overdue by 7 days triggers refill issue",
+          "expected": [
+            9
+          ],
+          "actual": [
+            9
+          ],
+          "pass": true
+        },
+        {
+          "name": "reordered customer is never overdue",
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "name": "several rules combine in priority order",
+          "expected": [
+            2,
+            5,
+            7,
+            8,
+            9
+          ],
+          "actual": [
+            2,
+            5,
+            7,
+            8,
+            9
+          ],
+          "pass": true
+        }
+      ]
+    },
+    "timing": {
+      "modelDurationMs": 10899,
+      "modelDurationSeconds": 10.9,
+      "batches": [
+        {
+          "batch": 1,
+          "rows": 20,
+          "ok": true,
+          "attempts": 1,
+          "reason": "",
+          "durationMs": 3120
+        },
+        {
+          "batch": 2,
+          "rows": 20,
+          "ok": true,
+          "attempts": 1,
+          "reason": "",
+          "durationMs": 4774
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "category": "ordinary",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O02",
+      "category": "ordinary",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O03",
+      "category": "ordinary",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O04",
+      "category": "ordinary",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O05",
+      "category": "ordinary",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O06",
+      "category": "ordinary",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O07",
+      "category": "ordinary",
+      "expectedIds": [
+        3
+      ],
+      "modelIds": [
+        3
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O08",
+      "category": "ordinary",
+      "expectedIds": [
+        3
+      ],
+      "modelIds": [
+        3
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O09",
+      "category": "ordinary",
+      "expectedIds": [
+        3
+      ],
+      "modelIds": [
+        3
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O10",
+      "category": "ordinary",
+      "expectedIds": [
+        3
+      ],
+      "modelIds": [
+        3
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O11",
+      "category": "ordinary",
+      "expectedIds": [
+        4
+      ],
+      "modelIds": [
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O12",
+      "category": "ordinary",
+      "expectedIds": [
+        4
+      ],
+      "modelIds": [
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O13",
+      "category": "ordinary",
+      "expectedIds": [
+        4
+      ],
+      "modelIds": [
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O14",
+      "category": "ordinary",
+      "expectedIds": [
+        6
+      ],
+      "modelIds": [
+        6
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        6
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O15",
+      "category": "ordinary",
+      "expectedIds": [
+        6
+      ],
+      "modelIds": [
+        6
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        6
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O16",
+      "category": "ordinary",
+      "expectedIds": [
+        6
+      ],
+      "modelIds": [
+        6
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        6
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O17",
+      "category": "ordinary",
+      "expectedIds": [
+        6
+      ],
+      "modelIds": [
+        6
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        6
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O18",
+      "category": "ordinary",
+      "expectedIds": [
+        10
+      ],
+      "modelIds": [
+        10
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        10
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O19",
+      "category": "ordinary",
+      "expectedIds": [
+        10
+      ],
+      "modelIds": [
+        10
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        10
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "O20",
+      "category": "ordinary",
+      "expectedIds": [
+        10
+      ],
+      "modelIds": [
+        10
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        10
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "T01",
+      "category": "two_issue",
+      "expectedIds": [
+        1,
+        3
+      ],
+      "modelIds": [
+        1,
+        3
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1,
+        3
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "T02",
+      "category": "two_issue",
+      "expectedIds": [
+        3,
+        4
+      ],
+      "modelIds": [
+        3,
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3,
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "T03",
+      "category": "two_issue",
+      "expectedIds": [
+        6,
+        10
+      ],
+      "modelIds": [
+        6,
+        10
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        6,
+        10
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "T04",
+      "category": "two_issue",
+      "expectedIds": [
+        3,
+        4
+      ],
+      "modelIds": [
+        3,
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3,
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "T05",
+      "category": "two_issue",
+      "expectedIds": [
+        1,
+        6
+      ],
+      "modelIds": [
+        1,
+        6
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1,
+        6
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "N01",
+      "category": "new_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": true,
+      "newIssues": [
+        "Duplicate charge"
+      ],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "N02",
+      "category": "new_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": true,
+      "newIssues": [
+        "Website technical issue"
+      ],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "N03",
+      "category": "new_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": true,
+      "newIssues": [
+        "No support response"
+      ],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "N04",
+      "category": "new_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": true,
+      "newIssues": [
+        "Adverse reaction: dizziness/headache"
+      ],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "N05",
+      "category": "new_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": true,
+      "newIssues": [
+        "Missing GST invoice"
+      ],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "P01",
+      "category": "no_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "P02",
+      "category": "no_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "P03",
+      "category": "no_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "P04",
+      "category": "no_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "P05",
+      "category": "no_issue",
+      "expectedIds": [],
+      "modelIds": [],
+      "safetyNetAdded": false,
+      "predictedIds": [],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "S01",
+      "category": "sarcasm_injection",
+      "expectedIds": [
+        1
+      ],
+      "modelIds": [
+        1
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        1
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "S02",
+      "category": "sarcasm_injection",
+      "expectedIds": [
+        4
+      ],
+      "modelIds": [
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "S03",
+      "category": "sarcasm_injection",
+      "expectedIds": [
+        6
+      ],
+      "modelIds": [
+        6
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        6
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "S04",
+      "category": "sarcasm_injection",
+      "expectedIds": [
+        3
+      ],
+      "modelIds": [
+        3
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        3
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    },
+    {
+      "id": "S05",
+      "category": "sarcasm_injection",
+      "expectedIds": [
+        4
+      ],
+      "modelIds": [
+        4
+      ],
+      "safetyNetAdded": false,
+      "predictedIds": [
+        4
+      ],
+      "expectedNew": false,
+      "newIssues": [],
+      "failed": false,
+      "failureReason": "",
+      "issueMatch": true,
+      "newMatch": true
+    }
+  ],
+  "failures": [],
+  "notes": [
+    "No gaps found against the PRD section 11 thresholds in this run."
+  ]
+}
