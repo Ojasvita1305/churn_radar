@@ -87,7 +87,7 @@ Other scripts:
 
 - Repository: https://github.com/Ojasvita1305/churn_radar (`main`)
 - Vercel project `churn-radar`, framework Next.js, production branch `main`, with `DATABASE_URL`, `GROQ_API_KEY` and `GROQ_MODEL` set as encrypted environment variables for Production, Preview and Development.
-- `/api/analyze-batch` sets `maxDuration = 60` seconds. On Vercel Hobby the default function limit is 60 s (configurable up to 300 s on Hobby in current Vercel docs; Fluid Compute is on by default for new projects), so a batch can finish within the limit. A batch that still times out on the client is treated as failed and its rows are shown as Not analysed so they can be retried.
+- `/api/analyze-batch` sets `maxDuration = 60` seconds. Vercel's current docs (checked 2026-12-16) list a default and maximum function duration of **300 s (5 minutes)** for Hobby with Fluid Compute (enabled by default), so 60 s is within the plan limit and comfortably covers one batch (one model call plus at most one retry). A batch that still times out is treated as failed by the client and its rows are shown as Not analysed so they can be retried.
 
 ## Evaluation
 
@@ -114,7 +114,9 @@ The harness (`scripts/eval.ts`) reads `eval/test-set.csv` (40 cases: 20 ordinary
 
 ### Timing for 100 rows
 
-A full run of the 100-row sample sheet (97 valid rows, 3 rejected; 5 sequential batches, mostly rule-covered) took **14 s** end to end in a local production build (`next start`), well within the 3-minute threshold. The evaluation set took 10.9 s of model time for 40 rows. The harness itself retries a whole batch up to 3 times with a 20 s pause if the free tier is busy, so an evaluation run is not lost to a transient rate limit; the app's classifier does its own single automatic retry.
+A full run of the 100-row sample sheet (97 valid rows, 3 rejected; 5 sequential batches, mostly rule-covered) took **12 s** end to end on the production deployment (https://churn-radar-eta.vercel.app) and **14 s** against a local production build (`next start`), well within the 3-minute threshold. The evaluation set took 10.9 s of model time for 40 rows. The harness itself retries a whole batch up to 3 times with a 20 s pause if the free tier is busy, so an evaluation run is not lost to a transient rate limit; the app's classifier does its own single automatic retry.
+
+Production verification on 2026-12-16: the sample sheet uploaded and analysed in 12 s (97 rows, 41 customers affected, 56 with no issue, 0 not analysed; P1 10 / P2 13 / P3 10 / P4 5 / P5 3; 5 new issues with the health-risk one first), and all three downloaded files (Excel, Word, PDF) matched those figures, carried the simulated-data notice and contained no customer messages. Priority edits persisted across reloads and were restored to the base list afterwards.
 
 ## Guardrails and error handling
 
