@@ -57,7 +57,20 @@ function wholeNumber(value: unknown): number | null {
   return Number.NaN;
 }
 
-const PRODUCT_BY_LOWER = new Map(PRODUCTS.map((p) => [p.toLowerCase(), p]));
+const PRODUCT_ALIASES: Record<string, string> = {
+  cream: 'Face cream',
+  lotion: 'Body lotion',
+};
+
+/** Lowercase and ignore spaces, hyphens and other separators so "facewash", "face wash" and "Face-wash" match. */
+function productKey(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+const PRODUCT_BY_KEY = new Map<string, string>([
+  ...PRODUCTS.map((product) => [productKey(product), product] as const),
+  ...Object.entries(PRODUCT_ALIASES).map(([alias, product]) => [productKey(alias), product] as const),
+]);
 
 interface RowCheck {
   rowNumber: number;
@@ -81,7 +94,7 @@ function checkRow(raw: unknown, rowNumber: number): RowCheck {
   if (!productRaw) {
     reasons.push('product is required.');
   } else {
-    const canonical = PRODUCT_BY_LOWER.get(productRaw.toLowerCase());
+    const canonical = PRODUCT_BY_KEY.get(productKey(productRaw));
     if (!canonical) {
       reasons.push(`product must be one of: ${PRODUCTS.join(', ')}.`);
     } else {
